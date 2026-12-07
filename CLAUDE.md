@@ -42,11 +42,22 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
 - `npm install` – Abhängigkeiten installieren
 - `npm run dev` – App lokal starten
 - `npm run build` – App bauen (prüft auch TypeScript)
+- `npm test` – automatische Tests (z. B. Uhrzeit-Erkennung)
+
+## Aufbau des Codes
+- `src/Woche.tsx` – Wochenansicht; alle Änderungen laufen über `speichere()`, damit eine
+  veraltete Lade-Antwort frische Änderungen nicht überschreibt
+- `src/DetailBlatt.tsx`, `src/Blatt.tsx` – Fenster von unten
+- `src/eintraege.ts` – Datenbank-Zugriff, `src/datum.ts` – Datums-Helfer
+- `src/schnelleingabe.ts` – Uhrzeit aus Text erkennen (mit Tests)
+- Beim Testen mit echten Daten: Einträge mit „TEST“ beginnen lassen und danach löschen
 
 ## Stand im Bauplan
 - [x] Schritt 0: Konten (GitHub, Supabase)
 - [x] Schritt 1: Grundgerüst (Login, Test-Eintrag, aufs iPhone) – fertig und am iPhone getestet (7.12.2026)
-- [ ] Schritt 2: Wochenansicht – als Nächstes; ersetzt die Tabelle `test_eintraege`
+- [ ] Schritt 2: Wochenansicht – gebaut und im Browser getestet, **iPhone-Test durch Nico steht aus**.
+  Tabelle `eintraege` (`supabase/02_eintraege.sql`). Schnelleingabe versteht bewusst
+  **keine** Wochentage (Nico, 7.12.2026).
 
 ## Gut zu wissen
 - Lokal testen: `npm run dev`, dann http://localhost:5173/planer/ (eigene Anmeldung, gleiche Datenbank)
