@@ -1,0 +1,156 @@
+/* Farben aus dem Entwurf (entwurf.html) */
+:root {
+  --bg: #0f1014;
+  --card: #1a1c22;
+  --card2: #22252d;
+  --line: #2c2f38;
+  --text: #eceef3;
+  --muted: #8a8f9c;
+  --privat: #ff5c5c;
+  --verein: #3ecf72;
+  --beruf: #a77bff;
+  --wdh: #ffd23f;
+  --accent: #5aa8ff;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+}
+
+/* Abstand zur iPhone-Statusleiste und zum Home-Balken */
+.seite {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 20px);
+}
+.mitte {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.karte {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.login {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* 16px verhindert, dass das iPhone beim Tippen hineinzoomt */
+input {
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 10px;
+  outline: none;
+}
+input:focus {
+  border-color: var(--accent);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  background: var(--accent);
+  color: #000;
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+}
+button.klein {
+  background: var(--card2);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+.kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hinweis {
+  color: var(--muted);
+  font-size: 13px;
+}
+.fehler {
+  color: #ff9a9a;
+  background: rgba(255, 92, 92, 0.12);
+  border: 1px solid rgba(255, 92, 92, 0.35);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.eingabe {
+  display: flex;
+  gap: 8px;
+}
+.eingabe input {
+  flex: 1;
+  min-width: 0;
+}
+
+.liste {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.liste li.karte {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.liste small {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.leer {
+  color: var(--muted);
+}
