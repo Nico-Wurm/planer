@@ -45,6 +45,12 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
 
 ## Stand im Bauplan
 - [x] Schritt 0: Konten (GitHub, Supabase)
-- [ ] Schritt 1: Grundgerüst (Login, Test-Eintrag, aufs iPhone) – **in Arbeit**
-- [ ] Schritt 2: Wochenansicht
+- [x] Schritt 1: Grundgerüst (Login, Test-Eintrag, aufs iPhone) – fertig und am iPhone getestet (7.12.2026)
+- [ ] Schritt 2: Wochenansicht – als Nächstes; ersetzt die Tabelle `test_eintraege`
+
+## Gut zu wissen
+- Lokal testen: `npm run dev`, dann http://localhost:5173/planer/ (eigene Anmeldung, gleiche Datenbank)
+- Hochladen zu GitHub (`git push`) veröffentlicht die App automatisch neu.
+- In Claudes eigener PowerShell fehlen Node/Git manchmal im PATH; dann PATH aus der
+  Registry neu laden. `git push` braucht beim ersten Mal ein Terminal-Fenster für die Anmeldung.
 - [ ] Schritt 3–8: siehe `technik.md`
