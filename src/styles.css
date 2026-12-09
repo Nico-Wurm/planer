@@ -477,6 +477,194 @@ i.beruf {
   color: #ff8a8a;
 }
 
+/* ---------- Schritt 3: Wiederholungen, Gewohnheiten, Feiertage ---------- */
+.luecke {
+  flex: 1;
+}
+.symbol.blau {
+  color: var(--accent);
+}
+.tagkopf .feiertag {
+  color: var(--wdh);
+}
+.wdh {
+  font-weight: 700;
+  flex: none;
+  color: var(--wdh);
+  font-size: 12px;
+}
+.klein {
+  font-size: 12px;
+}
+.gruen {
+  color: var(--verein);
+}
+
+/* Leiste oben: 3 Gewohnheiten pro Zeile */
+.leiste {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+}
+.gewohnheit {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 7px 5px;
+}
+.gewohnheit.heute {
+  border-color: var(--accent);
+}
+.gewohnheit .name {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.gewohnheit .name span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gewohnheit .zaehler {
+  color: var(--muted);
+  font-weight: 500;
+  flex: none;
+}
+.gewohnheit.voll .zaehler {
+  color: var(--verein);
+}
+.balken {
+  height: 4px;
+  background: #30333c;
+  border-radius: 3px;
+  margin-top: 5px;
+  overflow: hidden;
+  position: relative;
+}
+.balken i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.25s;
+}
+.balken i.geplant {
+  background: rgba(90, 168, 255, 0.3);
+}
+.gewohnheit.voll .balken i:not(.geplant),
+.balken i.gruen {
+  background: var(--verein);
+}
+.balken.gross {
+  height: 6px;
+}
+
+/* Rückblick */
+.rueckblick {
+  margin-bottom: 14px;
+}
+.rueckblick .kopf {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.rueckblick .grau {
+  margin-top: 4px;
+}
+
+/* Gewohnheiten verwalten */
+.gzeile {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.gzeile input {
+  min-width: 0;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.gzeile .gname {
+  flex: 1;
+}
+.gzeile .gziel {
+  flex: 0 0 44px;
+  text-align: center;
+  padding: 6px 2px;
+}
+.gzeile.pausiert input {
+  opacity: 0.45;
+}
+.mini {
+  flex: none;
+  background: var(--card2);
+  border: 0;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 8px;
+  font-size: 13px;
+  min-height: 34px;
+}
+select.mini {
+  max-width: 92px;
+  padding: 7px 2px;
+  font-size: 12px;
+}
+.punkt {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+/* Detailfenster */
+.feld select {
+  width: 100%;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 10px;
+  min-height: 42px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+}
+.nurlesen {
+  margin: 0;
+  padding: 9px 0;
+}
+.hinweistext {
+  color: var(--muted);
+  font-size: 13px;
+  margin: -6px 0 12px;
+}
+.feld .hinweistext {
+  margin: 8px 0 0;
+}
+.knopf.zweit {
+  background: var(--card2);
+  color: var(--text);
+}
+.knopfreihe.oben {
+  margin-top: 14px;
+}
+
 /* ---------- Hinweis unten ---------- */
 .toast {
   position: fixed;

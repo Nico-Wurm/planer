@@ -50,18 +50,33 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
 - `src/DetailBlatt.tsx`, `src/Blatt.tsx` – Fenster von unten
 - `src/eintraege.ts` – Datenbank-Zugriff, `src/datum.ts` – Datums-Helfer
 - `src/schnelleingabe.ts` – Uhrzeit aus Text erkennen (mit Tests)
-- Beim Testen mit echten Daten: Einträge mit „TEST“ beginnen lassen und danach löschen
+- `src/typen.ts` – Datentypen (Eintrag, Serie, Regel, Gewohnheit)
+- `src/wiederholung.ts` – Rechenteil: Regeln, Serientermine, rollende Gewohnheiten (mit Tests)
+- `src/feiertage.ts` – Feiertage NRW, „werktags“ = Mo–Fr ohne Feiertag (mit Tests)
+- `src/Gewohnheiten.tsx` – Leiste oben, Wochenrückblick, Gewohnheiten verwalten
+- Wiederholungen werden **nicht im Voraus gespeichert**: `serienTermine()` rechnet sie aus
+  („virtuell“). Erst beim Abhaken/Ändern/Löschen wird ein Termin als Zeile in `eintraege`
+  gespeichert (`festhalten()`), mit `serie_id` + `serien_datum`; „nur diesen löschen“ =
+  `ausgelassen = true`. Gleiches Prinzip für den einen offenen Eintrag rollender Gewohnheiten.
+- Gewohnheiten werden nie hart gelöscht (`geloescht = true`), damit der Verlauf bleibt.
+- Beim Testen mit echten Daten: Einträge, Serien und Gewohnheiten mit „TEST“ beginnen lassen
+  und danach löschen
 
 ## Stand im Bauplan
 - [x] Schritt 0: Konten (GitHub, Supabase)
 - [x] Schritt 1: Grundgerüst (Login, Test-Eintrag, aufs iPhone) – fertig und am iPhone getestet (7.12.2026)
-- [ ] Schritt 2: Wochenansicht – gebaut und im Browser getestet, **iPhone-Test durch Nico steht aus**.
-  Tabelle `eintraege` (`supabase/02_eintraege.sql`). Schnelleingabe versteht bewusst
-  **keine** Wochentage (Nico, 7.12.2026).
+- [x] Schritt 2: Wochenansicht – fertig und am iPhone getestet (9.12.2026). Ab jetzt parallel
+  zu Tweek nutzbar. Tabelle `eintraege` (`supabase/02_eintraege.sql`). Schnelleingabe
+  versteht bewusst **keine** Wochentage (Nico, 7.12.2026).
+- [ ] Schritt 3: Wiederholungen, Gewohnheiten, Feiertage NRW – gebaut und im Browser getestet
+  (9.12.2026), **iPhone-Test durch Nico steht aus**. `supabase/03_serien_gewohnheiten.sql`.
+  Abweichungen vom Entwurf: „monatlich am 31.“ fällt in kürzeren Monaten auf den Monatsletzten;
+  Wiederholungs-Symbol ist ein gelbes ↻ (Emoji 🔁 lässt sich nicht gelb färben); Gewohnheiten
+  haben eine Farbe (Kategorie). Nico legt seine Gewohnheiten selbst an.
+- [ ] Schritt 4–8: siehe `technik.md`
 
 ## Gut zu wissen
 - Lokal testen: `npm run dev`, dann http://localhost:5173/planer/ (eigene Anmeldung, gleiche Datenbank)
 - Hochladen zu GitHub (`git push`) veröffentlicht die App automatisch neu.
 - In Claudes eigener PowerShell fehlen Node/Git manchmal im PATH; dann PATH aus der
   Registry neu laden. `git push` braucht beim ersten Mal ein Terminal-Fenster für die Anmeldung.
-- [ ] Schritt 3–8: siehe `technik.md`
