@@ -68,12 +68,13 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
 - [x] Schritt 2: Wochenansicht – fertig und am iPhone getestet (9.12.2026). Ab jetzt parallel
   zu Tweek nutzbar. Tabelle `eintraege` (`supabase/02_eintraege.sql`). Schnelleingabe
   versteht bewusst **keine** Wochentage (Nico, 7.12.2026).
-- [ ] Schritt 3: Wiederholungen, Gewohnheiten, Feiertage NRW – gebaut und im Browser getestet
-  (9.12.2026), **iPhone-Test durch Nico steht aus**. `supabase/03_serien_gewohnheiten.sql`.
+- [x] Schritt 3: Wiederholungen, Gewohnheiten, Feiertage NRW – fertig und am iPhone getestet
+  (9.12.2026); danach ↻ auf Nicos Wunsch größer (17px). `supabase/03_serien_gewohnheiten.sql`.
   Abweichungen vom Entwurf: „monatlich am 31.“ fällt in kürzeren Monaten auf den Monatsletzten;
   Wiederholungs-Symbol ist ein gelbes ↻ (Emoji 🔁 lässt sich nicht gelb färben); Gewohnheiten
   haben eine Farbe (Kategorie). Nico legt seine Gewohnheiten selbst an.
-- [ ] Schritt 4–8: siehe `technik.md`
+- [ ] Schritt 4: Bedienung am Finger (Drag & Drop, Wischen, Tag pro Bildschirm, Dunkelmodus) – als Nächstes
+- [ ] Schritt 5–8: siehe `technik.md`
 
 ## Gut zu wissen
 - Lokal testen: `npm run dev`, dann http://localhost:5173/planer/ (eigene Anmeldung, gleiche Datenbank)
