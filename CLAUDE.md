@@ -90,7 +90,7 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
   Secrets `SUPABASE_EMAIL` / `SUPABASE_PASSWORD` dort. **Ändert Nico sein Passwort, muss es auch dort
   geändert werden.** Lokale Kopie: `C:\Users\User\Projekte\planer-sicherung`. Wiederherstellen:
   Claude Code schreibt die Daten aus der JSON-Datei zurück (nicht in der App).
-- Nach Schritt 5 (10.12.2026, auf Nicos Wunsch): Wiederholung „alle X Monate“ (`art: 'monate'`),
+- Nach Schritt 5 (10.12.2026, auf Nicos Wunsch, am iPhone getestet): Wiederholung „alle X Monate“ (`art: 'monate'`),
   Tastatur bleibt beim Wählen der Kategorie in der Schnelleingabe offen (`touchend` + `preventDefault`).
   Schritt 6 (Umzug von Tweek/Erinnerungen) macht Nico von Hand, ohne Import.
 - [ ] Schritt 6–8: siehe `technik.md` – als Nächstes Schritt 6
