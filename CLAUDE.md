@@ -84,9 +84,13 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
   ziehen, Wischen rechts = einen Tag weiter, links = löschen (2 s Rückgängig), Umschalter
   Liste | Tag (merkt sich die Wahl). Wischen löscht keine rollenden Gewohnheiten (nur Hinweis).
   Dunkelmodus: Nico hat **„nur dunkel“** entschieden (kein Hell-Aussehen, kein Schalter).
-- [ ] Schritt 5: Sicherheit – Export-Knopf gebaut und im Browser getestet (10.12.2026); nächtliche
-  Sicherung als Vorlage in `sicherung/`, **Nico legt das private Repository + Secrets an**, danach iPhone-Test
-- [ ] Schritt 6–8: siehe `technik.md`
+- [x] Schritt 5: Sicherheit – fertig und am iPhone getestet (10.12.2026). Export-Knopf in ⚙
+  (JSON vollständig, CSV für Excel). Nächtliche Sicherung (ca. 3:17 Uhr) im **privaten**
+  Repository `Nico-Wurm/planer-sicherung` (Ordner `sicherungen/`, 30 Tage), Anmeldung über die
+  Secrets `SUPABASE_EMAIL` / `SUPABASE_PASSWORD` dort. **Ändert Nico sein Passwort, muss es auch dort
+  geändert werden.** Lokale Kopie: `C:UsersUserProjekteplaner-sicherung`. Wiederherstellen:
+  Claude Code schreibt die Daten aus der JSON-Datei zurück (nicht in der App).
+- [ ] Schritt 6–8: siehe `technik.md` – als Nächstes Schritt 6
 
 ## Gut zu wissen
 - Lokal testen: `npm run dev`, dann http://localhost:5173/planer/ (eigene Anmeldung, gleiche Datenbank)
