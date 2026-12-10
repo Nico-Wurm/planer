@@ -54,6 +54,9 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
 - `src/wiederholung.ts` – Rechenteil: Regeln, Serientermine, rollende Gewohnheiten (mit Tests)
 - `src/feiertage.ts` – Feiertage NRW, „werktags“ = Mo–Fr ohne Feiertag (mit Tests)
 - `src/Gewohnheiten.tsx` – Leiste oben, Wochenrückblick, Gewohnheiten verwalten
+- `src/export.ts` – Export-Rechnung (JSON, CSV; mit Tests); Knopf in den Einstellungen (⚙).
+  `sicherung/` – Vorlage für das **private** Repository `planer-sicherung` (nächtliche Sicherung,
+  `sichern.mjs` + Workflow); Zugangsdaten nur als Secrets dort, nie hier.
 - `src/gesten.ts` – Rechenteil für Fingergesten (Schwellen, Richtung; mit Tests),
   `src/useGesten.ts` – Ziehen (lange drücken), Wischen rechts/links am Eintrag. Touch-Besonderheiten:
   `touch-action: pan-y` am Eintrag, `touchmove` mit `preventDefault` nur während des Ziehens,
@@ -81,7 +84,8 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
   ziehen, Wischen rechts = einen Tag weiter, links = löschen (2 s Rückgängig), Umschalter
   Liste | Tag (merkt sich die Wahl). Wischen löscht keine rollenden Gewohnheiten (nur Hinweis).
   Dunkelmodus: Nico hat **„nur dunkel“** entschieden (kein Hell-Aussehen, kein Schalter).
-- [ ] Schritt 5: Sicherheit (nächtliche Sicherung, Export-Knopf) – als Nächstes
+- [ ] Schritt 5: Sicherheit – Export-Knopf gebaut und im Browser getestet (10.12.2026); nächtliche
+  Sicherung als Vorlage in `sicherung/`, **Nico legt das private Repository + Secrets an**, danach iPhone-Test
 - [ ] Schritt 6–8: siehe `technik.md`
 
 ## Gut zu wissen

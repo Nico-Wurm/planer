@@ -135,3 +135,32 @@ export function sortiereTag(liste: Eintrag[]): Eintrag[] {
     return a.erstellt_am.localeCompare(b.erstellt_am)
   })
 }
+
+// ---------- Export ----------
+
+/** Wirklich alles (für Export): Seite für Seite, weil die Datenbank pro Anfrage höchstens 1000 Zeilen liefert */
+export async function ladeAlleZumExport(): Promise<Daten> {
+  const SEITE = 1000
+  const eintraege: Eintrag[] = []
+  for (let von = 0; ; von += SEITE) {
+    const teil = pruefe(
+      await supabase
+        .from('eintraege')
+        .select(SPALTEN)
+        .order('datum')
+        .order('id')
+        .range(von, von + SEITE - 1),
+    ) as Eintrag[]
+    eintraege.push(...teil)
+    if (teil.length < SEITE) break
+  }
+  const [serien, gewohnheiten] = await Promise.all([
+    supabase.from('serien').select('*').then(pruefe),
+    supabase.from('gewohnheiten').select('*').order('erstellt_am').then(pruefe),
+  ])
+  return {
+    eintraege: eintraege.map((e) => ({ ...e, uhrzeit: kurzeZeit(e.uhrzeit) })),
+    serien: (serien as Serie[]).map((s) => ({ ...s, uhrzeit: kurzeZeit(s.uhrzeit) })),
+    gewohnheiten: gewohnheiten as Gewohnheit[],
+  }
+}

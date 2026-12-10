@@ -14,6 +14,7 @@ import {
   loesche,
   loescheOffeneDerGewohnheit,
   loescheOffeneDerSerie,
+  ladeAlleZumExport,
   loeseOffeneVonGewohnheit,
   serieAendern,
   serieLoeschen,
@@ -34,6 +35,7 @@ import { DetailBlatt, type DetailFormular } from './DetailBlatt'
 import { Blatt } from './Blatt'
 import { GewohnheitenBlatt, GewohnheitenLeiste, RueckblickBlatt, zaehleErledigt } from './Gewohnheiten'
 import { useGesten } from './useGesten'
+import { alsCsv, alsJson, dateiBasis } from './export'
 
 type Hinweis = { text: string; aktion?: { name: string; tun: () => void } }
 
@@ -62,6 +64,42 @@ export function Woche({ session }: { session: Session }) {
   function setKategorie(k: Kategorie) {
     setKategorieState(k)
     localStorage.setItem('letzteKategorie', k)
+  }
+
+  // ---------- Export ----------
+  const [exportiert, setExportiert] = useState<string>('')
+  async function exportiere(art: 'json' | 'csv') {
+    setExportiert('Lade alles …')
+    try {
+      const daten = await ladeAlleZumExport()
+      const jetzt = new Date()
+      const inhalt = art === 'json' ? alsJson(daten, jetzt) : alsCsv(daten.eintraege, daten.serien, daten.gewohnheiten)
+      const datei = new File([inhalt], dateiBasis(jetzt) + '.' + art, {
+        type: art === 'json' ? 'application/json' : 'text/csv;charset=utf-8',
+      })
+      // Am iPhone öffnet das Teilen-Fenster ("In Dateien sichern"), am PC wird die Datei geladen
+      if (navigator.canShare?.({ files: [datei] })) {
+        try {
+          await navigator.share({ files: [datei] })
+        } catch (fehler) {
+          if ((fehler as Error).name === 'AbortError') {
+            setExportiert('')
+            return
+          }
+          throw fehler
+        }
+      } else {
+        const url = URL.createObjectURL(datei)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = datei.name
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(url), 10000)
+      }
+      setExportiert(`${daten.eintraege.length} Einträge, ${daten.serien.length} Serien, ${daten.gewohnheiten.length} Gewohnheiten exportiert`)
+    } catch {
+      setExportiert('Export hat nicht geklappt. Bitte nochmal versuchen.')
+    }
   }
 
   // Ansicht: Tage untereinander (Liste) oder ein Tag pro Bildschirm (Tag)
@@ -631,6 +669,20 @@ export function Woche({ session }: { session: Session }) {
         <Blatt onSchliessen={() => setBlatt(null)}>
           <h3>Einstellungen</h3>
           <p className="grau">Angemeldet als {session.user.email}</p>
+          <div className="feld">
+            <label>Alles exportieren</label>
+            <div className="knopfreihe oben">
+              <button className="knopf zweit" onClick={() => exportiere('json')}>
+                JSON (vollständig)
+              </button>
+              <button className="knopf zweit" onClick={() => exportiere('csv')}>
+                CSV (Excel)
+              </button>
+            </div>
+            <p className="hinweistext">
+              {exportiert || 'JSON enthält alles zum Wiederherstellen, CSV zeigt die Einträge als Tabelle.'}
+            </p>
+          </div>
           <div className="knopfreihe">
             <button className="knopf loeschen" onClick={() => supabase.auth.signOut()}>
               Abmelden
