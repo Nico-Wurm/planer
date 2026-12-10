@@ -33,6 +33,7 @@ export type Regel =
   | { art: 'werktags' } // Mo–Fr ohne Feiertag
   | { art: 'wochentage'; tage: number[] } // 0 = So, 1 = Mo, … 6 = Sa
   | { art: 'wochen'; n: number } // alle n Wochen am Wochentag des Starts
+  | { art: 'monate'; n: number } // alle n Monate am Tag des Starts (sonst am Monatsletzten)
   | { art: 'monatstag' } // monatlich am gleichen Tag (sonst am Monatsletzten)
   | { art: 'monats_nter' } // monatlich z. B. am 1. Montag
   | { art: 'jaehrlich' }

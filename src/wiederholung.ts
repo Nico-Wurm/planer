@@ -1,7 +1,7 @@
 // Rechenteil für Wiederholungen und Gewohnheiten.
 // Hier wird nichts gespeichert, nur ausgerechnet: Welche Termine sind wann dran?
 
-import { ausSchluessel, plusTage, tageZwischen } from './datum'
+import { alsSchluessel, ausSchluessel, plusTage, tageZwischen } from './datum'
 import { istWerktag } from './feiertage'
 import type { Eintrag, Gewohnheit, Regel, Serie } from './typen'
 
@@ -27,6 +27,14 @@ export function regelPasst(regel: Regel, start: string, tag: string): boolean {
       return regel.tage.includes(d.getDay())
     case 'wochen':
       return abstand % (7 * Math.max(1, regel.n)) === 0
+    case 'monate': {
+      const monate = (d.getFullYear() - s.getFullYear()) * 12 + d.getMonth() - s.getMonth()
+      return (
+        monate >= 0 &&
+        monate % Math.max(1, regel.n) === 0 &&
+        d.getDate() === Math.min(s.getDate(), letzterTagImMonat(d.getFullYear(), d.getMonth()))
+      )
+    }
     case 'monatstag':
       // Gibt es den Tag im Monat nicht (z. B. 31.), dann am Monatsletzten
       return d.getDate() === Math.min(s.getDate(), letzterTagImMonat(d.getFullYear(), d.getMonth()))
@@ -54,7 +62,16 @@ export function naechsterPassender(regel: Regel, start: string, nach: string): s
 export function naechsterAbErledigung(regel: Regel, start: string, erledigtAm: string): string | null {
   if (regel.art === 'tage') return plusTage(erledigtAm, Math.max(1, regel.n))
   if (regel.art === 'wochen') return plusTage(erledigtAm, 7 * Math.max(1, regel.n))
+  if (regel.art === 'monate') return plusMonate(erledigtAm, Math.max(1, regel.n))
   return naechsterPassender(regel, start, erledigtAm)
+}
+
+/** n Monate weiter, am gleichen Tag (gibt es ihn nicht, am Monatsletzten) */
+export function plusMonate(tag: string, n: number): string {
+  const d = ausSchluessel(tag)
+  const ziel = new Date(d.getFullYear(), d.getMonth() + n, 1)
+  ziel.setDate(Math.min(d.getDate(), letzterTagImMonat(ziel.getFullYear(), ziel.getMonth())))
+  return alsSchluessel(ziel)
 }
 
 /** Kurzer Text zur Regel, z. B. "Di + Do" oder "alle 4 Wochen" */
@@ -72,6 +89,8 @@ export function regelText(regel: Regel, start: string): string {
         .join(' + ')
     case 'wochen':
       return regel.n === 1 ? `jede Woche (${KURZ[s.getDay()]})` : `alle ${regel.n} Wochen`
+    case 'monate':
+      return regel.n === 1 ? `jeden Monat am ${s.getDate()}.` : `alle ${regel.n} Monate (am ${s.getDate()}.)`
     case 'monatstag':
       return `monatlich am ${s.getDate()}.`
     case 'monats_nter':

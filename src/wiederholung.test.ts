@@ -5,6 +5,7 @@ import {
   naechsterAbErledigung,
   naechsterGewohnheitsTag,
   naechsterPassender,
+  plusMonate,
   regelPasst,
   regelText,
   serienTermine,
@@ -155,5 +156,27 @@ describe('Gewohnheiten', () => {
     expect(wochenStart('2026-12-09')).toBe('2026-12-07')
     expect(wochenStart('2026-12-13')).toBe('2026-12-07')
     expect(wochenStart('2026-12-14')).toBe('2026-12-14')
+  })
+})
+
+describe('alle X Monate', () => {
+  it('alle 3 Monate, über den Jahreswechsel', () => {
+    expect(tage({ art: 'monate', n: 3 }, '2026-11-15', '2026-11-01', '2027-06-30')).toEqual(['2026-11-15', '2027-02-15', '2027-05-15'])
+  })
+  it('der 31. fällt in kürzeren Monaten auf den Monatsletzten', () => {
+    expect(tage({ art: 'monate', n: 1 }, '2026-12-31', '2026-12-01', '2027-03-31')).toEqual(['2026-12-31', '2027-01-31', '2027-02-28', '2027-03-31'])
+  })
+  it('alle 6 Monate, nichts vor dem Start', () => {
+    expect(tage({ art: 'monate', n: 6 }, '2026-12-10', '2026-06-01', '2027-12-31')).toEqual(['2026-12-10', '2027-06-10', '2027-12-10'])
+  })
+  it('plusMonate rechnet vom Abhak-Tag aus', () => {
+    expect(plusMonate('2026-12-10', 3)).toBe('2027-03-10')
+    expect(plusMonate('2026-11-30', 3)).toBe('2027-02-28')
+    expect(plusMonate('2026-01-31', 1)).toBe('2026-02-28')
+    expect(naechsterAbErledigung({ art: 'monate', n: 6 }, '2026-01-01', '2026-12-20')).toBe('2027-06-20')
+  })
+  it('Text', () => {
+    expect(regelText({ art: 'monate', n: 3 }, '2026-12-10')).toBe('alle 3 Monate (am 10.)')
+    expect(regelText({ art: 'monate', n: 1 }, '2026-12-10')).toBe('jeden Monat am 10.')
   })
 })

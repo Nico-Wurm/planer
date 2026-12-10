@@ -806,6 +806,7 @@ function EintragZeile(props: {
 
 function Schnelleingabe(props: { kategorie: Kategorie; setKategorie: (k: Kategorie) => void; onNeu: (eingabe: string) => void }) {
   const [wert, setWert] = useState('')
+  const feld = useRef<HTMLInputElement>(null)
 
   function absenden(ev: FormEvent) {
     ev.preventDefault()
@@ -814,9 +815,18 @@ function Schnelleingabe(props: { kategorie: Kategorie; setKategorie: (k: Kategor
     setWert('') // Feld bleibt aktiv, damit man gleich weiter tippen kann
   }
 
+  // Kategorie wählen, ohne dass die Tastatur zugeht: Das Feld darf den Cursor nie verlieren.
+  // iOS schließt die Tastatur, sobald woanders getippt wird; deshalb wird schon das Berühren
+  // abgefangen (touchend/mousedown mit preventDefault) und der Cursor zur Sicherheit zurückgegeben.
+  function waehle(k: Kategorie) {
+    props.setKategorie(k)
+    if (document.activeElement !== feld.current) feld.current?.focus({ preventScroll: true })
+  }
+
   return (
     <form className="schnell" onSubmit={absenden}>
       <input
+        ref={feld}
         value={wert}
         onChange={(ev) => setWert(ev.target.value)}
         placeholder="＋ Neuer Eintrag…"
@@ -829,11 +839,12 @@ function Schnelleingabe(props: { kategorie: Kategorie; setKategorie: (k: Kategor
             key={k.wert}
             title={k.name}
             className={k.wert + (k.wert === props.kategorie ? ' an' : '')}
-            // pointerdown + preventDefault: das Eingabefeld behält den Fokus
-            onPointerDown={(ev) => {
-              ev.preventDefault()
-              props.setKategorie(k.wert)
+            onMouseDown={(ev) => ev.preventDefault()}
+            onTouchEnd={(ev) => {
+              if (ev.cancelable) ev.preventDefault() // verhindert den Fokuswechsel (und den späteren Klick)
+              waehle(k.wert)
             }}
+            onClick={() => waehle(k.wert)}
           />
         ))}
       </div>

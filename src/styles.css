@@ -340,6 +340,8 @@ h1 {
   height: 18px;
   border-radius: 50%;
   cursor: pointer;
+  position: relative;
+  touch-action: manipulation;
   opacity: 0.35;
   border: 2px solid transparent;
 }
@@ -802,4 +804,11 @@ body.zieht-gerade .tage {
   border-radius: 8px;
   padding: 3px 8px;
   margin-left: 10px;
+}
+
+/* Größere Trefferfläche für die Kategorie-Kreise, ohne dass sie größer aussehen */
+.punkte i::after {
+  content: '';
+  position: absolute;
+  inset: -9px -5px;
 }

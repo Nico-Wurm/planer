@@ -24,6 +24,7 @@ const ARTEN: [Art, string][] = [
   ['werktags', 'nur werktags'],
   ['wochentage', 'bestimmte Wochentage'],
   ['wochen', 'alle X Wochen (1 = jede Woche)'],
+  ['monate', 'alle X Monate (1 = jeden Monat)'],
   ['monatstag', 'monatlich am gleichen Tag'],
   ['monats_nter', 'monatlich: z. B. erster Montag'],
   ['jaehrlich', 'jährlich'],
@@ -68,6 +69,7 @@ export function DetailBlatt(props: {
         return null
       case 'tage':
       case 'wochen':
+      case 'monate':
         return { art, n: zahl }
       case 'wochentage':
         return { art, tage: tage.length ? [...tage].sort() : [ausSchluessel(datum).getDay()] }
@@ -176,7 +178,7 @@ export function DetailBlatt(props: {
               ))}
             </select>
           </div>
-          {(art === 'tage' || art === 'wochen') && (
+          {(art === 'tage' || art === 'wochen' || art === 'monate') && (
             <div className="feld">
               <label>Wie oft (Zahl)</label>
               <input type="number" inputMode="numeric" min={1} max={99} value={n} onChange={(ev) => setN(Number(ev.target.value))} />
