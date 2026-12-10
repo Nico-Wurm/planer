@@ -33,6 +33,7 @@ import {
 import { DetailBlatt, type DetailFormular } from './DetailBlatt'
 import { Blatt } from './Blatt'
 import { GewohnheitenBlatt, GewohnheitenLeiste, RueckblickBlatt, zaehleErledigt } from './Gewohnheiten'
+import { useGesten } from './useGesten'
 
 type Hinweis = { text: string; aktion?: { name: string; tun: () => void } }
 
@@ -61,6 +62,19 @@ export function Woche({ session }: { session: Session }) {
   function setKategorie(k: Kategorie) {
     setKategorieState(k)
     localStorage.setItem('letzteKategorie', k)
+  }
+
+  // Ansicht: Tage untereinander (Liste) oder ein Tag pro Bildschirm (Tag)
+  const [einzeln, setEinzelnState] = useState(() => localStorage.getItem('ansicht') === 'tag')
+  const hauptRef = useRef<HTMLElement>(null)
+  function setEinzeln(wert: boolean) {
+    setEinzelnState(wert)
+    localStorage.setItem('ansicht', wert ? 'tag' : 'liste')
+    window.scrollTo(0, 0)
+  }
+  function zumAnfang() {
+    hauptRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   // ---------- Speichern und Laden ----------
@@ -372,6 +386,23 @@ export function Woche({ session }: { session: Session }) {
     if (f.datum !== e.datum) zeige(`Verschoben auf ${tagesTitel(f.datum, heuteS).titel}, ${kurzDatum(f.datum)}`)
   }
 
+  // ---------- Verschieben per Finger ----------
+  function verschiebeAuf(e: Eintrag, tag: string, text: string) {
+    if (tag === e.datum) return
+    const neu = festhalten(e, { datum: tag })
+    zeigeRueckgaengig(`${text} ${kurzTag(tag)}`, () => zuruecksetzen(e, neu))
+  }
+
+  function wischLoeschen(e: Eintrag) {
+    const g = gewohnheitVon(e)
+    if (g && istRollend(g)) {
+      // Englisch & Co. verschwinden nicht per Wisch, sonst wären sie aus Versehen weg
+      zeige('Gewohnheiten pausierst oder löschst du über „＋ Gewohnheit“', undefined, 3200)
+      return
+    }
+    loeschen(e, false)
+  }
+
   // ---------- Löschen ----------
   function loeschen(e: Eintrag, ganzeSerie: boolean) {
     setDetailId(null)
@@ -486,11 +517,19 @@ export function Woche({ session }: { session: Session }) {
   const aktive = gewohnheiten.filter((g) => !g.geloescht && !g.pausiert)
 
   return (
-    <div className="woche">
+    <div className={'woche' + (einzeln ? ' einzeln' : '')}>
       <header className="kopfleiste">
         <div className="zeile">
           <h1>Woche</h1>
           <span className="luecke" />
+          <div className="umschalter" role="group" aria-label="Ansicht">
+            <button className={einzeln ? '' : 'an'} onClick={() => setEinzeln(false)} title="Tage untereinander">
+              ☰ Liste
+            </button>
+            <button className={einzeln ? 'an' : ''} onClick={() => setEinzeln(true)} title="Ein Tag pro Bildschirm">
+              ▭ Tag
+            </button>
+          </div>
           <button className="symbol blau" onClick={() => setBlatt('gewohnheiten')}>
             ＋ Gewohnheit
           </button>
@@ -512,7 +551,13 @@ export function Woche({ session }: { session: Session }) {
           <button className="symbol" onClick={() => setStart(plusTage(start, -7))} aria-label="Woche zurück">
             ‹
           </button>
-          <button className="symbol" onClick={() => setStart(heuteS)}>
+          <button
+            className="symbol"
+            onClick={() => {
+              setStart(heuteS)
+              zumAnfang()
+            }}
+          >
             Heute
           </button>
           <span className="zeitraum">
@@ -530,7 +575,7 @@ export function Woche({ session }: { session: Session }) {
         )}
       </header>
 
-      <main className="tage">
+      <main className={'tage' + (einzeln ? ' einzeln' : '')} ref={hauptRef}>
         {tage.map((tag) => (
           <Tag
             key={tag}
@@ -543,6 +588,9 @@ export function Woche({ session }: { session: Session }) {
             onNeu={(eingabe) => neuerEintrag(tag, eingabe)}
             onUmschalten={umschalten}
             onOeffnen={(e) => setDetailId(e.id)}
+            onVerschieben={(e, ziel) => verschiebeAuf(e, ziel, 'Verschoben auf')}
+            onMorgen={(e) => verschiebeAuf(e, plusTage(e.datum, 1), 'Auf morgen verschoben:')}
+            onWischLoeschen={wischLoeschen}
           />
         ))}
       </main>
@@ -618,6 +666,9 @@ function Tag(props: {
   onNeu: (eingabe: string) => void
   onUmschalten: (e: Eintrag) => void
   onOeffnen: (e: Eintrag) => void
+  onVerschieben: (e: Eintrag, tag: string) => void
+  onMorgen: (e: Eintrag) => void
+  onWischLoeschen: (e: Eintrag) => void
 }) {
   const { tag, heuteS } = props
   const { titel, datum } = tagesTitel(tag, heuteS)
@@ -626,7 +677,7 @@ function Tag(props: {
   const fei = feiertag(tag)
 
   return (
-    <section className={'tag' + (istHeute ? ' heute' : '')}>
+    <section className={'tag' + (istHeute ? ' heute' : '')} data-tag={tag}>
       <div className="tagkopf">
         <b>{titel}</b>
         <span>{datum}</span>
@@ -641,6 +692,9 @@ function Tag(props: {
           ueberfaellig={!e.erledigt && abstand < 0}
           onUmschalten={() => props.onUmschalten(e)}
           onOeffnen={() => props.onOeffnen(e)}
+          onVerschieben={(ziel) => props.onVerschieben(e, ziel)}
+          onMorgen={() => props.onMorgen(e)}
+          onWischLinks={() => props.onWischLoeschen(e)}
         />
       ))}
       <Schnelleingabe kategorie={props.kategorie} setKategorie={props.setKategorie} onNeu={props.onNeu} />
@@ -654,29 +708,46 @@ function EintragZeile(props: {
   ueberfaellig: boolean
   onUmschalten: () => void
   onOeffnen: () => void
+  onVerschieben: (tag: string) => void
+  onMorgen: () => void
+  onWischLinks: () => void
 }) {
   const { e, gewohnheit } = props
+  const kasten = useRef<HTMLDivElement>(null)
+  useGesten(kasten, {
+    onVerschieben: props.onVerschieben,
+    onWischRechts: props.onMorgen,
+    onWischLinks: props.onWischLinks,
+  })
   return (
-    <div
-      className={`eintrag ${e.kategorie}${e.erledigt ? ' erledigt' : ''}${props.ueberfaellig ? ' ueber' : ''}`}
-      onClick={props.onOeffnen}
-    >
-      <button
-        className="kreis"
-        aria-label={e.erledigt ? 'Als offen markieren' : 'Als erledigt markieren'}
-        onClick={(ev) => {
-          ev.stopPropagation()
-          props.onUmschalten()
-        }}
-      />
-      <div className="inhalt">
-        {e.uhrzeit && <span className="zeit">{e.uhrzeit}</span>}
-        {e.text}
-        {gewohnheit && gewohnheit.name !== e.text && <div className="meta">◎ {gewohnheit.name}</div>}
-        {e.notiz && <div className="meta">📝 {e.notiz}</div>}
+    <div className="zeilenbox" ref={kasten}>
+      <div className="hinweis rechts">→ morgen</div>
+      <div className="hinweis links">🗑 löschen</div>
+      <div
+        className={`eintrag ${e.kategorie}${e.erledigt ? ' erledigt' : ''}${props.ueberfaellig ? ' ueber' : ''}`}
+        onClick={props.onOeffnen}
+      >
+        <button
+          className="kreis"
+          aria-label={e.erledigt ? 'Als offen markieren' : 'Als erledigt markieren'}
+          onClick={(ev) => {
+            ev.stopPropagation()
+            props.onUmschalten()
+          }}
+        />
+        <div className="inhalt">
+          {e.uhrzeit && <span className="zeit">{e.uhrzeit}</span>}
+          {e.text}
+          {gewohnheit && gewohnheit.name !== e.text && <div className="meta">◎ {gewohnheit.name}</div>}
+          {e.notiz && <div className="meta">📝 {e.notiz}</div>}
+        </div>
+        {e.wichtig && <span className="wichtig">!</span>}
+        {e.serie_id && (
+          <span className="wdh" title="wiederkehrend">
+            ↻
+          </span>
+        )}
       </div>
-      {e.wichtig && <span className="wichtig">!</span>}
-      {e.serie_id && <span className="wdh" title="wiederkehrend">↻</span>}
     </div>
   )
 }

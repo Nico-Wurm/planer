@@ -54,6 +54,10 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
 - `src/wiederholung.ts` – Rechenteil: Regeln, Serientermine, rollende Gewohnheiten (mit Tests)
 - `src/feiertage.ts` – Feiertage NRW, „werktags“ = Mo–Fr ohne Feiertag (mit Tests)
 - `src/Gewohnheiten.tsx` – Leiste oben, Wochenrückblick, Gewohnheiten verwalten
+- `src/gesten.ts` – Rechenteil für Fingergesten (Schwellen, Richtung; mit Tests),
+  `src/useGesten.ts` – Ziehen (lange drücken), Wischen rechts/links am Eintrag. Touch-Besonderheiten:
+  `touch-action: pan-y` am Eintrag, `touchmove` mit `preventDefault` nur während des Ziehens,
+  Klick nach einer Geste wird unterdrückt.
 - Wiederholungen werden **nicht im Voraus gespeichert**: `serienTermine()` rechnet sie aus
   („virtuell“). Erst beim Abhaken/Ändern/Löschen wird ein Termin als Zeile in `eintraege`
   gespeichert (`festhalten()`), mit `serie_id` + `serien_datum`; „nur diesen löschen“ =
@@ -73,7 +77,12 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
   Abweichungen vom Entwurf: „monatlich am 31.“ fällt in kürzeren Monaten auf den Monatsletzten;
   Wiederholungs-Symbol ist ein gelbes ↻ (Emoji 🔁 lässt sich nicht gelb färben); Gewohnheiten
   haben eine Farbe (Kategorie). Nico legt seine Gewohnheiten selbst an.
-- [ ] Schritt 4: Bedienung am Finger (Drag & Drop, Wischen, Tag pro Bildschirm, Dunkelmodus) – als Nächstes
+- [ ] Schritt 4: Bedienung am Finger – gebaut und im Browser mit nachgestellten Touch-Gesten getestet
+  (10.12.2026), **iPhone-Test durch Nico steht aus** (Ziehen/Wischen/Scrollen können sich auf dem
+  echten iPhone in die Quere kommen, am PC nicht sicher prüfbar). Lange drücken + ziehen, Wischen
+  rechts = einen Tag weiter, links = löschen (2 s Rückgängig), Umschalter Liste | Tag (merkt sich
+  die Wahl). Wischen löscht keine rollenden Gewohnheiten (nur Hinweis). Dunkelmodus: Nico hat
+  **„nur dunkel“** entschieden (kein Hell-Aussehen, kein Schalter).
 - [ ] Schritt 5–8: siehe `technik.md`
 
 ## Gut zu wissen

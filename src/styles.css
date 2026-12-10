@@ -214,8 +214,14 @@ h1 {
   padding: 5px 4px 5px 9px;
   border-radius: 9px;
   position: relative;
+  z-index: 1;
   cursor: pointer;
+  background-color: var(--card);
+  /* senkrecht scrollt die Seite, alles Waagrechte gehört der Wisch-Geste */
+  touch-action: pan-y;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .eintrag.verein {
   --kat: var(--verein);
@@ -294,7 +300,7 @@ h1 {
   color: #5a5f6a;
 }
 .eintrag.ueber {
-  background: rgba(255, 92, 92, 0.08);
+  background-image: linear-gradient(rgba(255, 92, 92, 0.08), rgba(255, 92, 92, 0.08));
 }
 .eintrag.ueber .inhalt {
   color: var(--over);
@@ -665,6 +671,112 @@ select.mini {
 }
 .knopfreihe.oben {
   margin-top: 14px;
+}
+
+/* ---------- Schritt 4: Bedienung am Finger ---------- */
+.zeilenbox {
+  position: relative;
+  overflow-x: clip;
+  border-radius: 9px;
+}
+.hinweis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+.hinweis.rechts {
+  left: 0;
+  color: var(--accent);
+}
+.hinweis.links {
+  right: 0;
+  color: var(--over);
+}
+.eintrag.zurueck {
+  transition: transform 0.2s;
+}
+.eintrag.zieht {
+  opacity: 0.35;
+}
+/* Der "abgehobene" Eintrag, der am Finger klebt */
+.eintrag.geist {
+  position: fixed;
+  z-index: 999;
+  margin: 0;
+  pointer-events: none;
+  background-color: var(--card2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transform: rotate(-2deg);
+  opacity: 0.95;
+}
+.tag.dropzone {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+body.zieht-gerade {
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+body.zieht-gerade .tage {
+  scroll-snap-type: none !important;
+}
+
+/* Umschalter Liste | Tag */
+.umschalter {
+  display: flex;
+  background: var(--card2);
+  border-radius: 10px;
+  padding: 2px;
+}
+.umschalter button {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.umschalter button.an {
+  background: #3a3e4a;
+  color: #fff;
+}
+
+/* Ein Tag pro Bildschirm: Tage nebeneinander, mit dem Finger blättern */
+.woche.einzeln {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.woche.einzeln .kopfleiste {
+  flex: none;
+}
+.tage.einzeln {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 12px);
+  scrollbar-width: none;
+}
+.tage.einzeln::-webkit-scrollbar {
+  display: none;
+}
+.tage.einzeln .tag {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  overflow-y: auto;
+  margin: 0;
+  padding-bottom: 8px;
 }
 
 /* ---------- Hinweis unten ---------- */
