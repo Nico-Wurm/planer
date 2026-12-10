@@ -77,13 +77,12 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
   Abweichungen vom Entwurf: „monatlich am 31.“ fällt in kürzeren Monaten auf den Monatsletzten;
   Wiederholungs-Symbol ist ein gelbes ↻ (Emoji 🔁 lässt sich nicht gelb färben); Gewohnheiten
   haben eine Farbe (Kategorie). Nico legt seine Gewohnheiten selbst an.
-- [ ] Schritt 4: Bedienung am Finger – gebaut und im Browser mit nachgestellten Touch-Gesten getestet
-  (10.12.2026), **iPhone-Test durch Nico steht aus** (Ziehen/Wischen/Scrollen können sich auf dem
-  echten iPhone in die Quere kommen, am PC nicht sicher prüfbar). Lange drücken + ziehen, Wischen
-  rechts = einen Tag weiter, links = löschen (2 s Rückgängig), Umschalter Liste | Tag (merkt sich
-  die Wahl). Wischen löscht keine rollenden Gewohnheiten (nur Hinweis). Dunkelmodus: Nico hat
-  **„nur dunkel“** entschieden (kein Hell-Aussehen, kein Schalter).
-- [ ] Schritt 5–8: siehe `technik.md`
+- [x] Schritt 4: Bedienung am Finger – fertig und am iPhone getestet (10.12.2026). Lange drücken +
+  ziehen, Wischen rechts = einen Tag weiter, links = löschen (2 s Rückgängig), Umschalter
+  Liste | Tag (merkt sich die Wahl). Wischen löscht keine rollenden Gewohnheiten (nur Hinweis).
+  Dunkelmodus: Nico hat **„nur dunkel“** entschieden (kein Hell-Aussehen, kein Schalter).
+- [ ] Schritt 5: Sicherheit (nächtliche Sicherung, Export-Knopf) – als Nächstes
+- [ ] Schritt 6–8: siehe `technik.md`
 
 ## Gut zu wissen
 - Lokal testen: `npm run dev`, dann http://localhost:5173/planer/ (eigene Anmeldung, gleiche Datenbank)
