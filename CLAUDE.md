@@ -98,9 +98,14 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
 - Nach Schritt 5 (10.12.2026, auf Nicos Wunsch, am iPhone getestet): Wiederholung „alle X Monate“ (`art: 'monate'`),
   Tastatur bleibt beim Wählen der Kategorie in der Schnelleingabe offen (`touchend` + `preventDefault`).
   Schritt 6 (Umzug von Tweek/Erinnerungen) macht Nico von Hand, ohne Import.
-- [ ] Schritt 7: Benachrichtigungen – gebaut (13.12.2026), Supabase-Einrichtung und iPhone-Test durch
-  Nico stehen aus. Nur Push 30 Min. vor Einträgen mit Uhrzeit, lautlos, **keine** Morgenübersicht,
-  **kein** Widget (Nico hat beides gestrichen). `supabase/04_erinnerungen.sql`, `05_erinnern_zeitplan.sql`.
+- [x] Schritt 7: Benachrichtigungen – fertig und am iPhone getestet (13.12.2026). Nur Push 30 Min. vor
+  Einträgen mit Uhrzeit, lautlos (Töne zusätzlich in iOS aus), **keine** Morgenübersicht, **kein**
+  Widget (Nico hat beides gestrichen; Widget ginge nur über Scriptable). Ein-/Ausschalten und
+  Testnachricht in ⚙. Bei Supabase eingerichtet: SQL 04 (inkl. Rechte für `service_role`),
+  Edge Function `erinnern` (ohne JWT-Prüfung), Secrets VAPID_*, Erweiterungen pg_cron + pg_net
+  (müssen über Database → Extensions an sein), SQL 05 (Zeitplan jede Minute).
+  Die App hält `erinnerungen` für 14 Tage aktuell: Wiederholungen melden nur, wenn die App
+  innerhalb von 14 Tagen geöffnet wird.
 - [ ] Schritt 8: Extras (Monatsansicht, Offline) – siehe `technik.md`. Schritt 6 macht Nico von Hand.
 
 ## Gut zu wissen
