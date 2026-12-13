@@ -57,6 +57,11 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
 - `src/export.ts` – Export-Rechnung (JSON, CSV; mit Tests); Knopf in den Einstellungen (⚙).
   `sicherung/` – Vorlage für das **private** Repository `planer-sicherung` (nächtliche Sicherung,
   `sichern.mjs` + Workflow); Zugangsdaten nur als Secrets dort, nie hier.
+- `src/erinnerungen.ts` – Rechenteil: welche Einträge mit Uhrzeit 30 Min. vorher melden (mit Tests);
+  `src/push.ts` – Erlaubnis, Gerät anmelden, Tabelle `erinnerungen` für 14 Tage abgleichen;
+  `public/push.js` – zeigt die Nachricht (lautlos); `supabase/functions/erinnern/` – Edge Function,
+  die jede Minute (pg_cron, `05_erinnern_zeitplan.sql`) fällige Erinnerungen per Web Push sendet.
+  VAPID-Schlüssel: privat nur als Supabase-Secret, lokal in `geheim/` (von Git ignoriert).
 - `src/gesten.ts` – Rechenteil für Fingergesten (Schwellen, Richtung; mit Tests),
   `src/useGesten.ts` – Ziehen (lange drücken), Wischen rechts/links am Eintrag. Touch-Besonderheiten:
   `touch-action: pan-y` am Eintrag, `touchmove` mit `preventDefault` nur während des Ziehens,
@@ -93,7 +98,10 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
 - Nach Schritt 5 (10.12.2026, auf Nicos Wunsch, am iPhone getestet): Wiederholung „alle X Monate“ (`art: 'monate'`),
   Tastatur bleibt beim Wählen der Kategorie in der Schnelleingabe offen (`touchend` + `preventDefault`).
   Schritt 6 (Umzug von Tweek/Erinnerungen) macht Nico von Hand, ohne Import.
-- [ ] Schritt 6–8: siehe `technik.md` – als Nächstes Schritt 6
+- [ ] Schritt 7: Benachrichtigungen – gebaut (13.12.2026), Supabase-Einrichtung und iPhone-Test durch
+  Nico stehen aus. Nur Push 30 Min. vor Einträgen mit Uhrzeit, lautlos, **keine** Morgenübersicht,
+  **kein** Widget (Nico hat beides gestrichen). `supabase/04_erinnerungen.sql`, `05_erinnern_zeitplan.sql`.
+- [ ] Schritt 8: Extras (Monatsansicht, Offline) – siehe `technik.md`. Schritt 6 macht Nico von Hand.
 
 ## Gut zu wissen
 - Lokal testen: `npm run dev`, dann http://localhost:5173/planer/ (eigene Anmeldung, gleiche Datenbank)

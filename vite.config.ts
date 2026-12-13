@@ -10,6 +10,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // push.js: zeigt Benachrichtigungen an (Schritt 7)
+      workbox: { importScripts: ['push.js'] },
       includeAssets: ['apple-touch-icon.png', 'icon.svg'],
       manifest: {
         name: 'Mein Planer',

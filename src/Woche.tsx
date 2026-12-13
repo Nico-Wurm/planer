@@ -36,6 +36,7 @@ import { Blatt } from './Blatt'
 import { GewohnheitenBlatt, GewohnheitenLeiste, RueckblickBlatt, zaehleErledigt } from './Gewohnheiten'
 import { useGesten } from './useGesten'
 import { alsCsv, alsJson, dateiBasis } from './export'
+import { ausschalten, einschalten, gleicheAb, pushStatus, testNachricht, type PushStatus } from './push'
 
 type Hinweis = { text: string; aktion?: { name: string; tun: () => void } }
 
@@ -64,6 +65,37 @@ export function Woche({ session }: { session: Session }) {
   function setKategorie(k: Kategorie) {
     setKategorieState(k)
     localStorage.setItem('letzteKategorie', k)
+  }
+
+  // ---------- Benachrichtigungen ----------
+  const [push, setPush] = useState<PushStatus | null>(null)
+  const [pushText, setPushText] = useState('')
+  useEffect(() => {
+    void pushStatus().then(setPush)
+  }, [])
+  // Erinnerungen für die nächsten 14 Tage aktuell halten (kurz nach jeder Änderung, nur wenn eingeschaltet)
+  useEffect(() => {
+    if (push !== 'an') return
+    const t = window.setTimeout(() => void gleicheAb().catch(() => {}), 4000)
+    return () => window.clearTimeout(t)
+  }, [push, eintraege, serien])
+  async function pushUmschalten() {
+    try {
+      setPushText('')
+      const neu = push === 'an' ? await ausschalten() : await einschalten()
+      setPush(neu)
+      if (neu === 'blockiert') setPushText('In den iPhone-Einstellungen blockiert: Einstellungen → Mitteilungen → Planer.')
+    } catch {
+      setPushText('Hat nicht geklappt. Bitte nochmal versuchen.')
+    }
+  }
+  async function pushTest() {
+    try {
+      await testNachricht()
+      setPushText('Test ist unterwegs, die Nachricht kommt in etwa einer Minute.')
+    } catch {
+      setPushText('Test hat nicht geklappt.')
+    }
   }
 
   // ---------- Export ----------
@@ -669,6 +701,33 @@ export function Woche({ session }: { session: Session }) {
         <Blatt onSchliessen={() => setBlatt(null)}>
           <h3>Einstellungen</h3>
           <p className="grau">Angemeldet als {session.user.email}</p>
+          <div className="feld">
+            <label>Erinnerungen aufs iPhone</label>
+            {push === 'nicht_unterstuetzt' ? (
+              <p className="hinweistext">
+                Geht nur in der App vom Home-Bildschirm (Safari: Teilen → „Zum Home-Bildschirm“), ab iOS 16.4.
+              </p>
+            ) : (
+              <>
+                <div className="knopfreihe oben">
+                  <button className={'knopf ' + (push === 'an' ? 'zweit' : 'haupt')} onClick={pushUmschalten}>
+                    {push === 'an' ? 'Ausschalten' : 'Einschalten'}
+                  </button>
+                  {push === 'an' && (
+                    <button className="knopf zweit" onClick={pushTest}>
+                      Testnachricht
+                    </button>
+                  )}
+                </div>
+                <p className="hinweistext">
+                  {pushText ||
+                    (push === 'an'
+                      ? 'An: 30 Minuten vor Einträgen mit Uhrzeit, lautlos (Töne in den iPhone-Einstellungen aus).'
+                      : 'Aus. Nachricht 30 Minuten vor Einträgen mit Uhrzeit.')}
+                </p>
+              </>
+            )}
+          </div>
           <div className="feld">
             <label>Alles exportieren</label>
             <div className="knopfreihe oben">
