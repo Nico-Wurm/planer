@@ -106,7 +106,7 @@ Bei Unklarheiten zuerst dort nachlesen, nicht raten.
   (müssen über Database → Extensions an sein), SQL 05 (Zeitplan jede Minute).
   Die App hält `erinnerungen` für 14 Tage aktuell: Wiederholungen melden nur, wenn die App
   innerhalb von 14 Tagen geöffnet wird.
-- [ ] Schritt 8: Extras (Monatsansicht, Offline) – siehe `technik.md`. Schritt 6 macht Nico von Hand.
+- [ ] Schritt 8: Extras (Monatsansicht, Offline) – siehe `technik.md`. **Zurückgestellt**: Nico (13.12.2026): „Reicht so“. Schritt 6 macht Nico von Hand.
 
 ## Gut zu wissen
 - Lokal testen: `npm run dev`, dann http://localhost:5173/planer/ (eigene Anmeldung, gleiche Datenbank)
