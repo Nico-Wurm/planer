@@ -33,6 +33,10 @@ alter table public.erinnerungen enable row level security;
 grant select, insert, update, delete on public.push_geraete to authenticated;
 grant select, insert, update, delete on public.erinnerungen to authenticated;
 
+-- Die Edge Function (Rolle service_role) muss die Tabellen auch lesen und ändern dürfen
+grant select, insert, update, delete on public.push_geraete to service_role;
+grant select, insert, update, delete on public.erinnerungen to service_role;
+
 drop policy if exists "eigene Geräte" on public.push_geraete;
 create policy "eigene Geräte" on public.push_geraete
   for all to authenticated
